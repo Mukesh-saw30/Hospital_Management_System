@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central Care Hospital | Hospital Management System</title>
+
+  <!-- Google Font: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    /* =========================
+       RESET & VARIABLES
+    ========================= */
+    :root {
+      --primary: #087878;
+      --primary-light: #0f8282;
+      --primary-dark: #063d3d;
+      --accent: #2dd4bf;
+      --bg: #f5f7f7;
+      --bg-alt: #eef3f3;
+      --surface: #ffffff;
+      --text: #1b3030;
+      --text-muted: #5d7070;
+      --danger: #dc2626;
+      --success: #059669;
+      --warning: #d97706;
+      --shadow-sm: 0 4px 14px rgba(6, 61, 61, 0.06);
+      --shadow-md: 0 10px 28px rgba(6, 61, 61, 0.1);
+      --shadow-lg: 0 20px 50px rgba(6, 61, 61, 0.22);
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    /* =========================
+       CONTAINER & UTILITIES
+    ========================= */
+    .container {
+      width: min(1140px, 92%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-title p.sub {
+      max-width: 600px;
+      margin: 10px auto 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #111818;
+      color: #ffffff;
+      border: none;
+      padding: 12px 26px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      background: #ffffff;
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      padding: 9px 18px;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 13px;
+      border-radius: 6px;
+    }
+
+    /* =========================
+       EMERGENCY HELPLINE BANNER
+    ========================= */
+    .helpline-banner {
+      background: var(--primary-dark);
+      color: #e6fafa;
+      font-size: 13px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .helpline-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .helpline-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      background: #34d399;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .helpline-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-weight: 500;
+    }
+
+    .helpline-right a:hover {
+      color: var(--accent);
+    }
+
+    /* =========================
+       HEADER / NAVBAR
+    ========================= */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--primary);
+      box-shadow: 0 4px 16px rgba(6, 61, 61, 0.16);
+    }
+
+    .navbar {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: #ffffff;
+      color: var(--primary);
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: #d8ffff;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .dashboard-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .dashboard-btn:hover {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .badge-count {
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* =========================
+       HERO SECTION
+    ========================= */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+      color: #ffffff;
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      padding: 60px 0 85px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      border: 4px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -18px;
+      left: 20px;
+      background: #ffffff;
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .hero-badge span.icon-box {
+      width: 38px;
+      height: 38px;
+      background: #e6fafa;
+      color: var(--primary);
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .hero-badge strong {
+      display: block;
+      font-size: 14px;
+      color: var(--primary-dark);
+    }
+
+    .hero-content .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-content h1 {
+      font-size: 50px;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .hero-content p {
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 520px;
+      color: #e5ffff;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn-hero-secondary {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-hero-secondary:hover {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    /* =========================
+       HOSPITAL STATS BAR
+    ========================= */
+    .stats-bar {
+      margin-top: -42px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stats-grid {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 28px 20px;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 6px 12px;
+      border-right: 1px solid #e6eded;
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-item h3 {
+      font-size: 32px;
+      color: var(--primary);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .stat-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    /* =========================
+       SERVICES SECTION
+    ========================= */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      padding: 34px 28px;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #edf2f2;
+      transition: all 0.28s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-md);
+      border-color: #bfe8e8;
+    }
+
+    .icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      background: #e9f7f7;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+
+    .service-card p {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    /* =========================
+       DOCTORS SECTION
+    ========================= */
+    .doctors-section {
+      background: var(--bg-alt);
+    }
+
+    .doctor-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-pill {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid #d7e2e2;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-pill:hover,
+    .filter-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .doctor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .doctor-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .doctor-card img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .doctor-info {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .doctor-dept {
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .doctor-info h3 {
+      font-size: 20px;
+      margin: 4px 0 6px;
+      color: var(--primary-dark);
+    }
+
+    .doctor-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .doctor-info .btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    /* =========================
+       BLOG SECTION
+    ========================= */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .blog-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+    }
+
+    .blog-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .blog-card small {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .blog-card h3 {
+      margin: 8px 0 10px;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--primary-dark);
+    }
+
+    .blog-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .read-more-link {
+      margin-top: auto;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* =========================
+       APPOINTMENT SECTION
+    ========================= */
+    .appointment {
+      padding: 85px 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+    }
+
+    .appointment .eyebrow {
+      color: var(--accent);
+    }
+
+    .appointment-box {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .appointment-box h2 {
+      font-size: 38px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .appointment-box p.lead {
+      color: #d6f5f5;
+      font-size: 14.5px;
+      margin-bottom: 24px;
+    }
+
+    .appointment-perks {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-size: 14px;
+      color: #e6fafa;
+    }
+
+    .appointment-form-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 30px;
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    form.booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #d8f8f8;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      outline: none;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25);
+    }
+
+    .booking-form .btn-submit {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      width: 100%;
+      padding: 13px;
+      font-size: 15px;
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .booking-form .btn-submit:hover {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+    .footer {
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 60px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 36px;
+    }
+
+    .footer h3,
+    .footer h4 {
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .footer p,
+    .footer a {
+      display: block;
+      color: #c7e2e2;
+      font-size: 13.5px;
+      margin: 8px 0;
+      transition: color 0.2s;
+    }
+
+    .footer a:hover {
+      color: var(--accent);
+    }
+
+    .copyright {
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      margin-top: 44px;
+      padding-top: 18px;
+      font-size: 12.5px;
+      color: #b0cece;
+    }
+
+    /* =========================
+       MODALS (Dashboard & Blog)
+    ========================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 35, 35, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      width: min(920px, 100%);
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalIn 0.25s ease;
+    }
+
+    .modal-content.blog-modal {
+      width: min(720px, 100%);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-header h3 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    /* Dashboard Controls */
+    .dashboard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .dashboard-controls select {
+      width: auto;
+      min-width: 170px;
+      border: 1px solid #d5e0e0;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    .appointment-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .appt-card {
+      border: 1px solid #e1eaea;
+      border-radius: 10px;
+      padding: 16px 18px;
+      background: #fafcfc;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .appt-details h4 {
+      font-size: 16px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .appt-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .status-Pending { background: #fef3c7; color: #92400e; }
+    .status-Confirmed { background: #d1fae5; color: #065f46; }
+    .status-Completed { background: #dbeafe; color: #1e40af; }
+    .status-Cancelled { background: #fee2e2; color: #991b1b; }
+
+    .appt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .appt-actions select {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 12px;
+      border: 1px solid #cbd9d9;
+      background: #ffffff;
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      border: 1px solid #fca5a5;
+      color: var(--danger);
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state .emoji {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    /* Blog Modal Content */
+    .blog-modal-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .blog-modal-meta {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 6px;
+    }
+
+    .blog-modal-body h2 {
+      font-size: 26px;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .blog-modal-body p {
+      font-size: 14.5px;
+      color: #364b4b;
+      margin-bottom: 14px;
+      line-height: 1.8;
+    }
+
+    /* =========================
+       TOAST NOTIFICATION
+    ========================= */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 3000;
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-left: 5px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      max-width: 350px;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast.error {
+      border-left-color: #f87171;
+    }
+
+    .toast strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .toast p {
+      font-size: 13px;
+      color: #d6f5f5;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    /* =========================
+       RESPONSIVE DESIGN
+    ========================= */
+    @media (max-width: 960px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        width: 100%;
+        background: var(--primary);
+        padding: 22px;
+        flex-direction: column;
+        gap: 18px;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-content p {
+        margin: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-image {
+        order: 2;
+      }
+
+      .hero-badge {
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .service-grid,
+      .doctor-grid,
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .appointment-box {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .appt-card {
+        grid-template-columns: 1fr;
+      }
+
+      .appt-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .helpline-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero-content h1 {
+        font-size: 34px;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .section-title h2 {
+        font-size: 28px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-item {
+        border-right: none;
+        border-bottom: 1px solid #e6eded;
+        padding-bottom: 14px;
+      }
+
+      .stat-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .service-grid,
+      .doctor-grid,
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      form.booking-form {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-btn span.label-text {
+        display: none;
+      }
+
+      .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= EMERGENCY HELPLINE BANNER ================= -->
+  <div class="helpline-banner">
+    <div class="container helpline-inner">
+      <div class="helpline-left">
+        <span class="pulse-dot"></span>
+        <span><strong>24/7 Emergency &amp; Trauma Care</strong> — Ambulance dispatch available immediately</span>
+      </div>
+      <div class="helpline-right">
+        <a href="tel:+919000000000">📞 Helpline: +91 90000 00000</a>
+        <a href="mailto:care@centralcare.com">✉️ care@centralcare.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <nav class="navbar container">
+      <a href="#home" class="logo">
+        <span class="logo-icon">+</span>
+        <span>Central Care</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#doctors">Doctors</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#appointment">Book Visit</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="dashboard-btn" id="openDashboardBtn" type="button" aria-label="Open Appointments Dashboard">
+          <span>📋</span>
+          <span class="label-text">Appointments</span>
+          <span class="badge-count" id="apptBadge">0</span>
+        </button>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=900&q=80"
+            alt="Central Care Medical Team"
+            onerror="this.src='https://placehold.co/900x600/0f8282/ffffff?text=Central+Care+Hospital'"
+          >
+          <div class="hero-badge">
+            <span class="icon-box">🩺</span>
+            <div>
+              <strong>Trusted Healthcare</strong>
+              <span>Serving patients with compassion</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <span class="hero-tag">🏥 Modern Hospital Management System</span>
+          <h1>Care With Best<br>Central Care</h1>
+          <p>
+            Experience seamless healthcare management. Book appointments with top specialists,
+            manage your visits in real time, and access 24/7 emergency and diagnostic support
+            all from one trusted platform.
+          </p>
+          <div class="hero-actions">
+            <a href="#appointment" class="btn">Book Appointment</a>
+            <button type="button" class="btn btn-hero-secondary" id="heroDashboardBtn">
+              My Appointments
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS BAR ================= -->
+    <section class="stats-bar" aria-label="Hospital Statistics">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3>50+</h3>
+            <p>Qualified Specialists</p>
+          </div>
+          <div class="stat-item">
+            <h3>24/7</h3>
+            <p>Emergency Support</p>
+          </div>
+          <div class="stat-item">
+            <h3>10k+</h3>
+            <p>Patients Treated</p>
+          </div>
+          <div class="stat-item">
+            <h3>98%</h3>
+            <p>Patient Satisfaction</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES SECTION ================= -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-title">
+          <p class="eyebrow">What we provide</p>
+          <h2>Our Services</h2>
+          <p class="sub">Comprehensive medical care powered by modern diagnostics and experienced doctors.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="icon">🩺</div>
+            <h3>Qualified Doctors</h3>
+            <p>Experienced medical professionals dedicated to reliable, personalized, and caring treatment.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">🚑</div>
+            <h3>Emergency Care</h3>
+            <p>Fast 24/7 emergency support, trauma response, and ambulance assistance when you need it most.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">💊</div>
+            <h3>Pharmacy</h3>
+            <p>Essential medicines, prescriptions, and healthcare supplies available in one convenient place.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">🧪</div>
+            <h3>Laboratory</h3>
+            <p>Modern diagnostic testing and rapid lab reporting to support accurate medical decisions.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">❤️</div>
+            <h3>Cardiology</h3>
+            <p>Specialist cardiac care focused on prevention, advanced diagnosis, and full recovery.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">🥗</div>
+            <h3>Nutrition</h3>
+            <p>Personalized diet and nutrition guidance to support immunity and a healthier lifestyle.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DOCTORS SECTION ================= -->
+    <section class="section doctors-section" id="doctors">
+      <div class="container">
+        <div class="section-title">
+          <p class="eyebrow">Meet our specialists</p>
+          <h2>Our Doctors</h2>
+          <p class="sub">Filter by specialty and click "Book Appointment" to schedule directly with a doctor.</p>
+        </div>
+
+        <div class="doctor-filters" id="doctorFilters">
+          <button class="filter-pill active" data-filter="All" type="button">All Specialists</button>
+          <button class="filter-pill" data-filter="Cardiology" type="button">Cardiology</button>
+          <button class="filter-pill" data-filter="Neurology" type="button">Neurology</button>
+          <button class="filter-pill" data-filter="Surgery" type="button">Surgery</button>
+        </div>
+
+        <div class="doctor-grid" id="doctorGrid">
+          <!-- Doctor 1 -->
+          <article class="doctor-card" data-dept="Cardiology">
+            <img
+              src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80"
+              alt="Dr. Alexa"
+              onerror="this.src='https://placehold.co/600x400/087878/ffffff?text=Dr.+Alexa'"
+            >
+            <div class="doctor-info">
+              <span class="doctor-dept">Cardiology</span>
+              <h3>Dr. Alexa</h3>
+              <p class="doctor-meta">Senior Cardiologist • 12+ yrs exp.<br>Mon – Fri (9:00 AM – 4:00 PM)</p>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm quick-book-btn"
+                data-doctor="Dr. Alexa"
+                data-dept="Cardiology"
+              >
+                📅 Book Appointment
+              </button>
+            </div>
+          </article>
+
+          <!-- Doctor 2 -->
+          <article class="doctor-card" data-dept="Neurology">
+            <img
+              src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80"
+              alt="Dr. Sarah"
+              onerror="this.src='https://placehold.co/600x400/087878/ffffff?text=Dr.+Sarah'"
+            >
+            <div class="doctor-info">
+              <span class="doctor-dept">Neurology</span>
+              <h3>Dr. Sarah</h3>
+              <p class="doctor-meta">Lead Neurologist • 10+ yrs exp.<br>Tue – Sat (10:00 AM – 5:00 PM)</p>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm quick-book-btn"
+                data-doctor="Dr. Sarah"
+                data-dept="Neurology"
+              >
+                📅 Book Appointment
+              </button>
+            </div>
+          </article>
+
+          <!-- Doctor 3 -->
+          <article class="doctor-card" data-dept="Surgery">
+            <img
+              src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=600&q=80"
+              alt="Dr. David"
+              onerror="this.src='https://placehold.co/600x400/087878/ffffff?text=Dr.+David'"
+            >
+            <div class="doctor-info">
+              <span class="doctor-dept">Surgery</span>
+              <h3>Dr. David</h3>
+              <p class="doctor-meta">Chief Surgeon • 15+ yrs exp.<br>Mon – Fri (11:00 AM – 6:00 PM)</p>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm quick-book-btn"
+                data-doctor="Dr. David"
+                data-dept="Surgery"
+              >
+                📅 Book Appointment
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BLOG SECTION ================= -->
+    <section class="section" id="blog">
+      <div class="container">
+        <div class="section-title">
+          <p class="eyebrow">Health &amp; wellness</p>
+          <h2>Latest Blog</h2>
+          <p class="sub">Click any article card to read the complete health guide from our medical team.</p>
+        </div>
+
+        <div class="blog-grid">
+          <article class="blog-card" data-blog-id="0">
+            <img
+              src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80"
+              alt="Healthy lifestyle"
+              onerror="this.src='https://placehold.co/800x500/0f8282/ffffff?text=Health+Tips'"
+            >
+            <div class="blog-body">
+              <small>Health Tips</small>
+              <h3>How to maintain a healthy lifestyle</h3>
+              <p>Simple daily habits in sleep, movement, and hydration that dramatically improve your wellbeing.</p>
+              <span class="read-more-link">Read Full Article →</span>
+            </div>
+          </article>
+
+          <article class="blog-card" data-blog-id="1">
+            <img
+              src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80"
+              alt="Regular checkups"
+              onerror="this.src='https://placehold.co/800x500/0f8282/ffffff?text=Medical+Care'"
+            >
+            <div class="blog-body">
+              <small>Medical Care</small>
+              <h3>Why regular checkups matter</h3>
+              <p>Preventive screenings help identify potential health issues early when treatment is most effective.</p>
+              <span class="read-more-link">Read Full Article →</span>
+            </div>
+          </article>
+
+          <article class="blog-card" data-blog-id="2">
+            <img
+              src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80"
+              alt="Nutrition and wellbeing"
+              onerror="this.src='https://placehold.co/800x500/0f8282/ffffff?text=Wellness'"
+            >
+            <div class="blog-body">
+              <small>Wellness</small>
+              <h3>Nutrition and your wellbeing</h3>
+              <p>Learn how balanced nutrition supports your immune system, energy levels, and long-term heart health.</p>
+              <span class="read-more-link">Read Full Article →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APPOINTMENT BOOKING SECTION ================= -->
+    <section class="appointment" id="appointment">
+      <div class="container appointment-box">
+        <div>
+          <p class="eyebrow">Book a visit</p>
+          <h2>Make an Appointment</h2>
+          <p class="lead">
+            Fill in your details below to book a consultation. Your appointment is saved
+            instantly in your Patient Dashboard where you can track, update, or cancel it anytime.
+          </p>
+          <ul class="appointment-perks">
+            <li>✅ Instant booking confirmation</li>
+            <li>✅ Saved automatically in your browser</li>
+            <li>✅ Manage, filter, or reschedule anytime</li>
+          </ul>
+        </div>
+
+        <div class="appointment-form-card">
+          <form id="appointmentForm" class="booking-form">
+            <div class="form-group">
+              <label for="name">Patient Name *</label>
+              <input id="name" type="text" placeholder="e.g. Rahul Sharma" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input id="email" type="email" placeholder="e.g. rahul@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input id="phone" type="tel" placeholder="e.g. +91 98765 43210" required>
+            </div>
+
+            <div class="form-group">
+              <label for="department">Department *</label>
+              <select id="department" required>
+                <option value="">Select Department</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Surgery">Surgery</option>
+                <option value="General Medicine">General Medicine</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="doctor">Preferred Doctor *</label>
+              <select id="doctor" required>
+                <option value="">Select Doctor</option>
+                <option value="Dr. Alexa">Dr. Alexa (Cardiology)</option>
+                <option value="Dr. Sarah">Dr. Sarah (Neurology)</option>
+                <option value="Dr. David">Dr. David (Surgery)</option>
+                <option value="Any Available Doctor">Any Available Doctor</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="date">Preferred Date *</label>
+              <input id="date" type="date" required>
+            </div>
+
+            <div class="form-group full">
+              <label for="time">Preferred Time *</label>
+              <select id="time" required>
+                <option value="">Select Time Slot</option>
+                <option value="09:00 AM">09:00 AM</option>
+                <option value="10:30 AM">10:30 AM</option>
+                <option value="12:00 PM">12:00 PM</option>
+                <option value="02:30 PM">02:30 PM</option>
+                <option value="04:00 PM">04:00 PM</option>
+                <option value="05:30 PM">05:30 PM</option>
+              </select>
+            </div>
+
+            <button class="btn btn-submit" type="submit">
+              Confirm Appointment
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Central Care Hospital</h3>
+        <p>Quality healthcare with compassion, modern technology, and trusted specialists available around the clock.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#blog">Health Blog</a>
+      </div>
+
+      <div>
+        <h4>Departments</h4>
+        <a href="#doctors">Cardiology</a>
+        <a href="#doctors">Neurology</a>
+        <a href="#doctors">Surgery</a>
+        <a href="#appointment">General Medicine</a>
+      </div>
+
+      <div>
+        <h4>Contact Us</h4>
+        <p>📍 Near MG Road, City Center</p>
+        <p>📞 +91 90000 00000</p>
+        <p>✉️ care@centralcare.com</p>
+      </div>
+    </div>
+
+    <p class="copyright">
+      © 2026 Central Care Hospital. All rights reserved.
+    </p>
+  </footer>
+
+  <!-- ================= PATIENT DASHBOARD MODAL ================= -->
+  <div class="modal-overlay" id="dashboardModal" role="dialog" aria-modal="true" aria-labelledby="dashboardTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="dashboardTitle">📋 Patient Dashboard — My Appointments</h3>
+        <button class="modal-close" id="closeDashboardBtn" type="button" aria-label="Close Dashboard">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="dashboard-controls">
+          <select id="filterDept" aria-label="Filter by Department">
+            <option value="All">All Departments</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Neurology">Neurology</option>
+            <option value="Surgery">Surgery</option>
+            <option value="General Medicine">General Medicine</option>
+          </select>
+
+          <select id="filterStatus" aria-label="Filter by Status">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+
+          <button type="button" class="btn btn-outline btn-sm" id="clearAllBtn" style="margin-left: auto;">
+            Clear All
+          </button>
+        </div>
+
+        <div id="appointmentList" class="appointment-list">
+          <!-- Appointments rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BLOG READER MODAL ================= -->
+  <div class="modal-overlay" id="blogModal" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle">
+    <div class="modal-content blog-modal">
+      <div class="modal-header">
+        <h3 id="blogModalTitle">Health Article</h3>
+        <button class="modal-close" id="closeBlogBtn" type="button" aria-label="Close Article">&times;</button>
+      </div>
+      <div class="modal-body blog-modal-body" id="blogModalContent">
+        <!-- Full article injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ON-PAGE TOAST NOTIFICATION ================= -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <strong id="toastTitle"></strong>
+    <p id="toastMessage"></p>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const STORAGE_KEY = "central_care_appointments";
+
+    // Blog articles data
+    const blogArticles = [
+      {
+        category: "Health Tips",
+        title: "How to maintain a healthy lifestyle",
+        image: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80",
+        readTime: "4 min read",
+        paragraphs: [
+          "Maintaining a healthy lifestyle doesn't require drastic changes overnight. Small, consistent daily habits build the strongest foundation for long-term physical and mental wellness.",
+          "Start by prioritizing 7 to 8 hours of quality sleep each night, staying hydrated with at least 2 to 3 liters of water daily, and incorporating 30 minutes of moderate physical activity such as brisk walking, cycling, or yoga.",
+          "Pair movement with a balanced plate rich in seasonal vegetables, lean proteins, whole grains, and healthy fats. Finally, manage stress through mindfulness and regular health checkups with your doctor."
+        ]
+      },
+      {
+        category: "Medical Care",
+        title: "Why regular checkups matter",
+        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
+        readTime: "3 min read",
+        paragraphs: [
+          "Many serious health conditions—including hypertension, diabetes, and early-stage cardiac issues—develop silently without obvious symptoms. Annual preventive checkups allow physicians to detect these concerns early.",
+          "During a routine visit, your doctor can review vital signs, blood panels, cholesterol levels, and lifestyle factors tailored to your age and family history.",
+          "Preventive care not only improves treatment outcomes but also lowers long-term healthcare costs and gives you peace of mind knowing your health is actively monitored."
+        ]
+      },
+      {
+        category: "Wellness",
+        title: "Nutrition and your wellbeing",
+        image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80",
+        readTime: "5 min read",
+        paragraphs: [
+          "Food is the primary fuel for your body and brain. What you eat directly affects your immune strength, energy stability, mood, and cardiovascular health.",
+          "Focus on whole, minimally processed foods: leafy greens, colorful fruits, legumes, nuts, and omega-3 rich foods. Try to limit refined sugars, excess sodium, and trans fats.",
+          "Our Nutrition specialists at Central Care Hospital can help design a personalized meal plan tailored to your specific health goals, medical history, and daily schedule."
+        ]
+      }
+    ];
+
+    // DOM Elements
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    const apptBadge = document.getElementById("apptBadge");
+    const appointmentForm = document.getElementById("appointmentForm");
+    const departmentSelect = document.getElementById("department");
+    const doctorSelect = document.getElementById("doctor");
+    const dateInput = document.getElementById("date");
+
+    const dashboardModal = document.getElementById("dashboardModal");
+    const openDashboardBtn = document.getElementById("openDashboardBtn");
+    const heroDashboardBtn = document.getElementById("heroDashboardBtn");
+    const closeDashboardBtn = document.getElementById("closeDashboardBtn");
+    const appointmentList = document.getElementById("appointmentList");
+    const filterDept = document.getElementById("filterDept");
+    const filterStatus = document.getElementById("filterStatus");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+
+    const blogModal = document.getElementById("blogModal");
+    const closeBlogBtn = document.getElementById("closeBlogBtn");
+    const blogModalContent = document.getElementById("blogModalContent");
+
+    const toast = document.getElementById("toast");
+    const toastTitle = document.getElementById("toastTitle");
+    const toastMessage = document.getElementById("toastMessage");
+    let toastTimer;
+
+    // Set min date to today
+    const todayStr = new Date().toISOString().split("T")[0];
+    dateInput.min = todayStr;
+    dateInput.value = todayStr;
+
+    // =========================
+    // TOAST HELPER
+    // =========================
+    function showToast(title, message, isError = false) {
+      toastTitle.textContent = title;
+      toastMessage.textContent = message;
+      toast.classList.toggle("error", isError);
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 4500);
+    }
+
+    // =========================
+    // LOCAL STORAGE HELPERS
+    // =========================
+    function getAppointments() {
+      try {
+        const data = localStorage.getItem(STORAGE_KEY);
+        return data ? JSON.parse(data) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAppointments(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateBadge();
+    }
+
+    function updateBadge() {
+      const count = getAppointments().length;
+      apptBadge.textContent = count;
+    }
+
+    // =========================
+    // MOBILE MENU
+    // =========================
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    // =========================
+    // DOCTOR FILTER & QUICK BOOK
+    // =========================
+    const filterPills = document.querySelectorAll(".filter-pill");
+    const doctorCards = document.querySelectorAll(".doctor-card");
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        filterPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        const selected = pill.dataset.filter;
+
+        doctorCards.forEach((card) => {
+          if (selected === "All" || card.dataset.dept === selected) {
+            card.style.display = "flex";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll(".quick-book-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const doc = btn.dataset.doctor;
+        const dept = btn.dataset.dept;
+        departmentSelect.value = dept;
+        doctorSelect.value = doc;
+
+        document.getElementById("appointment").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => {
+          document.getElementById("name").focus();
+        }, 500);
+        showToast("Doctor Selected", `${doc} (${dept}) has been pre-selected in the booking form.`);
+      });
+    });
+
+    // =========================
+    // BOOK APPOINTMENT FORM
+    // =========================
+    appointmentForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const department = departmentSelect.value;
+      const doctor = doctorSelect.value;
+      const date = dateInput.value;
+      const time = document.getElementById("time").value;
+
+      if (!name || !email || !phone || !department || !doctor || !date || !time) {
+        showToast("Missing Details", "Please fill out all required fields.", true);
+        return;
+      }
+
+      const newAppt = {
+        id: "APT-" + Date.now().toString().slice(-5),
+        name,
+        email,
+        phone,
+        department,
+        doctor,
+        date,
+        time,
+        status: "Confirmed"
+      };
+
+      const appointments = getAppointments();
+      appointments.unshift(newAppt);
+      saveAppointments(appointments);
+
+      showToast(
+        "Appointment Confirmed!",
+        `ID: ${newAppt.id} | ${name}\n${doctor} (${department}) on ${date} at ${time}`
+      );
+
+      appointmentForm.reset();
+      dateInput.value = todayStr;
+    });
+
+    // =========================
+    // PATIENT DASHBOARD MODAL
+    // =========================
+    function renderAppointments() {
+      const appointments = getAppointments();
+      const deptFilter = filterDept.value;
+      const statusFilter = filterStatus.value;
+
+      const filtered = appointments.filter((item) => {
+        const matchDept = deptFilter === "All" || item.department === deptFilter;
+        const matchStatus = statusFilter === "All" || item.status === statusFilter;
+        return matchDept && matchStatus;
+      });
+
+      if (filtered.length === 0) {
+        appointmentList.innerHTML = `
+          <div class="empty-state">
+            <div class="emoji">📭</div>
+            <h4>No appointments found</h4>
+            <p>Book a new visit or adjust your filters above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      appointmentList.innerHTML = filtered
+        .map(
+          (appt) => `
+          <div class="appt-card">
+            <div class="appt-details">
+              <h4>
+                ${escapeHtml(appt.name)}
+                <span class="status-badge status-${appt.status}">${appt.status}</span>
+              </h4>
+              <div class="appt-meta">
+                <span><strong>ID:</strong> ${appt.id}</span>
+                <span>👨‍⚕️ ${escapeHtml(appt.doctor)} (${escapeHtml(appt.department)})</span>
+                <span>📅 ${appt.date} at ${appt.time}</span>
+                <span>📞 ${escapeHtml(appt.phone)}</span>
+              </div>
+            </div>
+            <div class="appt-actions">
+              <select aria-label="Change Status" onchange="updateStatus('${appt.id}', this.value)">
+                <option value="Pending" ${appt.status === "Pending" ? "selected" : ""}>Pending</option>
+                <option value="Confirmed" ${appt.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
+                <option value="Completed" ${appt.status === "Completed" ? "selected" : ""}>Completed</option>
+                <option value="Cancelled" ${appt.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+              </select>
+              <button type="button" class="btn-danger-outline" onclick="deleteAppointment('${appt.id}')">
+                Delete
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.updateStatus = function (id, newStatus) {
+      const list = getAppointments();
+      const target = list.find((a) => a.id === id);
+      if (target) {
+        target.status = newStatus;
+        saveAppointments(list);
+        renderAppointments();
+        showToast("Status Updated", `Appointment ${id} marked as ${newStatus}.`);
+      }
+    };
+
+    window.deleteAppointment = function (id) {
+      const list = getAppointments().filter((a) => a.id !== id);
+      saveAppointments(list);
+      renderAppointments();
+      showToast("Appointment Removed", `Appointment ${id} has been deleted.`);
+    };
+
+    clearAllBtn.addEventListener("click", () => {
+      if (getAppointments().length === 0) return;
+      saveAppointments([]);
+      renderAppointments();
+      showToast("Cleared", "All saved appointments have been cleared.");
+    });
+
+    filterDept.addEventListener("change", renderAppointments);
+    filterStatus.addEventListener("change", renderAppointments);
+
+    function openDashboard() {
+      renderAppointments();
+      dashboardModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDashboard() {
+      dashboardModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    openDashboardBtn.addEventListener("click", openDashboard);
+    heroDashboardBtn.addEventListener("click", openDashboard);
+    closeDashboardBtn.addEventListener("click", closeDashboard);
+    dashboardModal.addEventListener("click", (e) => {
+      if (e.target === dashboardModal) closeDashboard();
+    });
+
+    // =========================
+    // BLOG READER MODAL
+    // =========================
+    document.querySelectorAll(".blog-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const idx = Number(card.dataset.blogId);
+        const article = blogArticles[idx];
+        if (!article) return;
+
+        blogModalContent.innerHTML = `
+          <img
+            src="${article.image}"
+            alt="${escapeHtml(article.title)}"
+            class="blog-modal-img"
+            onerror="this.src='https://placehold.co/800x500/0f8282/ffffff?text=Central+Care+Blog'"
+          >
+          <div class="blog-modal-meta">${article.category} • ${article.readTime}</div>
+          <h2>${escapeHtml(article.title)}</h2>
+          ${article.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+        `;
+
+        blogModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+    });
+
+    function closeBlog() {
+      blogModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    closeBlogBtn.addEventListener("click", closeBlog);
+    blogModal.addEventListener("click", (e) => {
+      if (e.target === blogModal) closeBlog();
+    });
+
+    // Escape key closes open modals
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDashboard();
+        closeBlog();
+      }
+    });
+
+    // =========================
+    // SCROLL REVEAL ANIMATION
+    // =========================
+    const revealTargets = document.querySelectorAll(".section, .appointment");
+    const reveal = (el) => {
+      el.style.opacity = "1";
+      el.style.transform = "translateY(0)";
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              reveal(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+
+      revealTargets.forEach((el) => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(26px)";
+        el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+        observer.observe(el);
+      });
+    } else {
+      revealTargets.forEach(reveal);
+    }
+
+    // Initialize badge on load
+    updateBadge();
+  </script>
+</body>
+</html>
